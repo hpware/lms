@@ -1,5 +1,6 @@
 "use client";
 import { ChangeEvent, FC, useState } from "react";
+import { toast } from "sonner";
 
 interface Props {
   createTodo: (value: string) => void;
@@ -17,6 +18,7 @@ const AddTodo: FC<Props> = ({ createTodo }) => {
   // Event handler for adding a new todo
   const handleAdd = async () => {
     createTodo(input);
+    toast.success(`Todo created! ${input}`);
     setInput("");
   };
 

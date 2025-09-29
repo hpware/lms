@@ -19,7 +19,7 @@ export const addTodo = async (id: number, text: string) => {
 export const deleteTodo = async (id: number) => {
   await db.delete(todo).where(eq(todo.id, id));
 
-  revalidatePath("/");
+  revalidatePath("/test");
 };
 
 export const toggleTodo = async (id: number) => {
@@ -30,7 +30,7 @@ export const toggleTodo = async (id: number) => {
     })
     .where(eq(todo.id, id));
 
-  revalidatePath("/");
+  revalidatePath("/test");
 };
 
 export const editTodo = async (id: number, text: string) => {
@@ -41,5 +41,5 @@ export const editTodo = async (id: number, text: string) => {
     })
     .where(eq(todo.id, id));
 
-  revalidatePath("/");
+  revalidatePath("/test");
 };
